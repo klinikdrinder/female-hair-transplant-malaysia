@@ -1,14 +1,15 @@
 import type { CollectionConfig } from 'payload'
-import { isAdmin } from './Users'
+import { canEditContent, canHandleEnquiries, hiddenUnless, isAdmin } from '../access/roles'
 import { cards, faqs, image, sectionHeader, simpleList, slugField, stats } from '../fields/helpers'
 import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidate'
 
-const publicRead = { read: () => true }
+const publicRead = { read: () => true, create: canEditContent, update: canEditContent, delete: canEditContent }
+const contentOnly = hiddenUnless('admin', 'editor')
 const hooks = { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] }
 
 export const Treatments: CollectionConfig = {
   slug: 'treatments',
-  admin: { useAsTitle: 'title', group: 'Content', defaultColumns: ['title', 'slug', 'updatedAt'] },
+  admin: { useAsTitle: 'title', group: 'Website', defaultColumns: ['title', 'slug', 'updatedAt'], hidden: contentOnly },
   access: publicRead,
   hooks,
   fields: [
@@ -49,9 +50,12 @@ export const Treatments: CollectionConfig = {
 export const Posts: CollectionConfig = {
   slug: 'posts',
   labels: { singular: 'Article', plural: 'Journal articles' },
-  admin: { useAsTitle: 'title', group: 'Content', defaultColumns: ['title', 'category', 'publishedAt', '_status'] },
+  admin: { useAsTitle: 'title', group: 'Website', defaultColumns: ['title', 'category', 'publishedAt', '_status'], hidden: contentOnly },
   access: {
     read: ({ req }) => (req.user ? true : { _status: { equals: 'published' } }),
+    create: canEditContent,
+    update: canEditContent,
+    delete: canEditContent,
   },
   versions: { drafts: true },
   hooks,
@@ -86,7 +90,7 @@ export const Posts: CollectionConfig = {
 export const Team: CollectionConfig = {
   slug: 'team',
   labels: { singular: 'Team member', plural: 'Team' },
-  admin: { useAsTitle: 'name', group: 'Clinic', defaultColumns: ['name', 'role', 'order'] },
+  admin: { useAsTitle: 'name', group: 'Website', defaultColumns: ['name', 'role', 'order'], hidden: contentOnly },
   access: publicRead,
   hooks,
   fields: [
@@ -101,7 +105,7 @@ export const Team: CollectionConfig = {
 
 export const Awards: CollectionConfig = {
   slug: 'awards',
-  admin: { useAsTitle: 'title', group: 'Clinic', defaultColumns: ['title', 'year', 'order'] },
+  admin: { useAsTitle: 'title', group: 'Website', defaultColumns: ['title', 'year', 'order'], hidden: contentOnly },
   access: publicRead,
   hooks,
   fields: [
@@ -114,12 +118,19 @@ export const Awards: CollectionConfig = {
 
 export const Enquiries: CollectionConfig = {
   slug: 'enquiries',
-  admin: { useAsTitle: 'name', group: 'Clinic', defaultColumns: ['name', 'phone', 'concern', 'status', 'createdAt'] },
+  labels: { singular: 'Booking request', plural: 'Booking requests' },
+  admin: {
+    useAsTitle: 'name',
+    group: 'Patients',
+    defaultColumns: ['name', 'phone', 'concern', 'status', 'createdAt'],
+    hidden: hiddenUnless('admin', 'frontdesk'),
+    description: 'Requests from the website booking form. Update the status as you follow up.',
+  },
   access: {
     create: () => true, // the website booking form
-    // Patient details: admins only (see Team logins).
-    read: isAdmin,
-    update: isAdmin,
+    // Patient details: admins and front desk only.
+    read: canHandleEnquiries,
+    update: canHandleEnquiries,
     delete: isAdmin,
   },
   fields: [
@@ -137,6 +148,12 @@ export const Enquiries: CollectionConfig = {
       defaultValue: 'new',
       options: ['new', 'contacted', 'booked', 'closed'],
       admin: { position: 'sidebar' },
+      access: { create: () => false },
+    },
+    {
+      name: 'notes',
+      type: 'textarea',
+      admin: { position: 'sidebar', description: 'Internal follow-up notes (not seen by the patient)' },
       access: { create: () => false },
     },
   ],

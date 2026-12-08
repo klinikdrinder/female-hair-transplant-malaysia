@@ -1,11 +1,16 @@
 import type { CollectionConfig } from 'payload'
 import { revalidateAfterChange } from '../hooks/revalidate'
+import { canEditContent, hiddenUnless } from '../access/roles'
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  admin: { group: 'Site' },
+  labels: { singular: 'Photo', plural: 'Photos & media' },
+  admin: { group: 'Website', hidden: hiddenUnless('admin', 'editor') },
   access: {
     read: () => true,
+    create: canEditContent,
+    update: canEditContent,
+    delete: canEditContent,
   },
   hooks: { afterChange: [revalidateAfterChange] },
   fields: [

@@ -2180,6 +2180,12 @@
           "notNull": false,
           "default": "'new'"
         },
+        "notes": {
+          "name": "notes",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
         "updated_at": {
           "name": "updated_at",
           "type": "timestamp(3) with time zone",
@@ -2587,6 +2593,19 @@
           "primaryKey": false,
           "notNull": true,
           "default": "'editor'"
+        },
+        "active": {
+          "name": "active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": true
+        },
+        "phone": {
+          "name": "phone",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
         },
         "updated_at": {
           "name": "updated_at",
@@ -6372,7 +6391,8 @@
       "schema": "fht_cms",
       "values": [
         "admin",
-        "editor"
+        "editor",
+        "frontdesk"
       ]
     }
   },
@@ -6388,6 +6408,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "c1ad9937-2ca1-4967-ace2-ff0786df3b56",
+  "id": "a599b6bf-2506-4d4d-a38c-7c1ddc4847c3",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

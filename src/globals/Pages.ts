@@ -1,12 +1,13 @@
 import type { GlobalConfig } from 'payload'
 import { cards, faqs, image, sectionHeader, simpleList, stats } from '../fields/helpers'
 import { revalidateAfterChange } from '../hooks/revalidate'
+import { canEditContent, hiddenUnless } from '../access/roles'
 
 const base = (slug: string, label: string): Omit<GlobalConfig, 'fields'> => ({
   slug,
   label,
-  admin: { group: 'Pages' },
-  access: { read: () => true },
+  admin: { group: 'Pages', hidden: hiddenUnless('admin', 'editor') },
+  access: { read: () => true, update: canEditContent },
   hooks: { afterChange: [revalidateAfterChange] },
 })
 

@@ -34,8 +34,10 @@ export default buildConfig({
         Icon: '/components/admin/Graphics#AdminIcon',
         Logo: '/components/admin/Graphics#AdminLogo',
       },
-      beforeDashboard: ['/components/admin/Dashboard#AdminDashboard'],
-      afterNavLinks: ['/components/admin/Dashboard#ViewSiteLink'],
+      Nav: '/components/admin/Sidebar#Sidebar',
+      views: {
+        dashboard: { Component: '/components/admin/Dashboard#AdminDashboard' },
+      },
     },
     importMap: { baseDir: path.resolve(dirname) },
   },

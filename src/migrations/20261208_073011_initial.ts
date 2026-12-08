@@ -8,6 +8,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE TYPE "fht_cms"."enum__posts_v_version_category" AS ENUM('hair-loss', 'hormones', 'hair-care', 'treatments', 'news');
   CREATE TYPE "fht_cms"."enum__posts_v_version_status" AS ENUM('draft', 'published');
   CREATE TYPE "fht_cms"."enum_enquiries_status" AS ENUM('new', 'contacted', 'booked', 'closed');
+  CREATE TYPE "fht_cms"."enum_users_role" AS ENUM('admin', 'editor', 'frontdesk');
   CREATE TABLE "fht_cms"."treatments_stats" (
   	"_order" integer NOT NULL,
   	"_parent_id" integer NOT NULL,
@@ -189,6 +190,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"message" varchar,
   	"consent" boolean DEFAULT false NOT NULL,
   	"status" "fht_cms"."enum_enquiries_status" DEFAULT 'new',
+  	"notes" varchar,
   	"updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
   	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL
   );
@@ -231,6 +233,10 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   
   CREATE TABLE "fht_cms"."users" (
   	"id" serial PRIMARY KEY NOT NULL,
+  	"name" varchar NOT NULL,
+  	"role" "fht_cms"."enum_users_role" DEFAULT 'editor' NOT NULL,
+  	"active" boolean DEFAULT true,
+  	"phone" varchar,
   	"updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
   	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
   	"email" varchar NOT NULL,
@@ -823,5 +829,6 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   DROP TYPE "fht_cms"."enum_posts_status";
   DROP TYPE "fht_cms"."enum__posts_v_version_category";
   DROP TYPE "fht_cms"."enum__posts_v_version_status";
-  DROP TYPE "fht_cms"."enum_enquiries_status";`)
+  DROP TYPE "fht_cms"."enum_enquiries_status";
+  DROP TYPE "fht_cms"."enum_users_role";`)
 }

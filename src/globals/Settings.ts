@@ -1,12 +1,13 @@
 import type { GlobalConfig } from 'payload'
 import { image } from '../fields/helpers'
 import { revalidateAfterChange } from '../hooks/revalidate'
+import { canEditContent, hiddenUnless } from '../access/roles'
 
 export const Settings: GlobalConfig = {
   slug: 'settings',
   label: 'Clinic details',
-  admin: { group: 'Site' },
-  access: { read: () => true },
+  admin: { group: 'Settings', hidden: hiddenUnless('admin', 'editor'), description: 'Used everywhere on the website: header, footer, contact page and Google.' },
+  access: { read: () => true, update: canEditContent },
   hooks: { afterChange: [revalidateAfterChange] },
   fields: [
     {

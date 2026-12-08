@@ -8,17 +8,32 @@ Women-only hair restoration website for the Subang Jaya clinic.
 - **Images:** Vercel Blob
 - **Hosting:** Vercel
 
+## Staff access
+
+Each person gets their own login at **/admin**. Add people under **Settings → Staff access** (admins only).
+
+| Role | Can see and do |
+|---|---|
+| **Admin** | Everything: booking requests, all website content, clinic details, staff logins |
+| **Marketing editor** | Website pages, treatments, journal, team, awards, photos, SEO, clinic details. No patient data |
+| **Front desk** | Booking requests only: see them, WhatsApp the patient, update status and notes |
+
+- The first person to sign up becomes Admin. After that, only admins add staff.
+- Untick **Active** on a staff member to block them straight away, even if they are logged in.
+- Staff cannot change their own role. Sessions end after 8 hours; 5 wrong passwords lock the login for 15 minutes.
+- Email invitations and "forgot password" emails need an email service. Until one is added, the admin sets a temporary password and tells the person.
+
 ## What the team can change in the CMS (/admin)
 
 | CMS menu | What it controls |
 |---|---|
-| **Site → Clinic details** | Brand name, WhatsApp and phone numbers, address, hours, parking, Maps/Waze links, KKM licence, KKLIU number, disclaimer, assessment price, privacy notice, default share image |
-| **Pages → Home / About / Contact / Journal page** | Every heading, paragraph, card, photo, FAQ and the **SEO tab** (Google title, description, share image) |
-| **Content → Treatments** | Treatment pages, e.g. `/female-hair-transplant`. Add a new one and it gets its own page and joins the menu and sitemap |
-| **Content → Journal articles** | Blog posts with drafts, author, "medically reviewed" tag, FAQ and SEO tab |
-| **Clinic → Team / Awards** | People and awards on the About page |
-| **Clinic → Enquiries** | Every booking-form submission. Only signed-in staff can see these |
-| **Site → Media** | All uploaded photos. Always fill in the description (alt text) |
+| **Settings → Clinic details** | Brand name, WhatsApp and phone numbers, address, hours, parking, Maps/Waze links, KKM licence, KKLIU number, disclaimer, assessment price, privacy notice, default share image |
+| **Website pages / Journal → Home, About, Contact, Journal page** | Every heading, paragraph, card, photo, FAQ and the **SEO tab** (Google title, description, share image) |
+| **Website pages → Treatments** | Treatment pages, e.g. `/female-hair-transplant`. Add a new one and it gets its own page and joins the menu and sitemap |
+| **Journal → Articles** | Blog posts with drafts, author, "medically reviewed" tag, FAQ and SEO tab |
+| **Clinic → Doctors & team / Awards** | People and awards on the About page |
+| **Patients → Booking requests** | Every booking-form submission, with status and internal notes. Admins and front desk only |
+| **Clinic → Photos & media** | All uploaded photos. Always fill in the description (alt text) |
 
 Any photo space left empty shows a soft placeholder naming the photo that belongs there. Changes go live straight away; pages refresh on their next visit.
 

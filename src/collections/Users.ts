@@ -1,21 +1,20 @@
-import type { Access, CollectionConfig, FieldAccess } from 'payload'
+import { APIError, type Access, type CollectionConfig } from 'payload'
+import { isAdmin, isAdminField, ROLE_OPTIONS, roleOf } from '../access/roles'
 
-type Role = 'admin' | 'editor'
-const roleOf = (user: unknown): Role | undefined => (user as { role?: Role } | null)?.role
+export { isAdmin }
 
-export const isAdmin: Access = ({ req }) => roleOf(req.user) === 'admin'
-const isAdminField: FieldAccess = ({ req }) => roleOf(req.user) === 'admin'
-/** Admins see everyone; editors only see and edit themselves. */
-const adminOrSelf: Access = ({ req }) => (roleOf(req.user) === 'admin' ? true : req.user ? { id: { equals: req.user.id } } : false)
+/** Admins see everyone; other staff only see and edit their own account. */
+const adminOrSelf: Access = ({ req }) => (roleOf(req.user) === 'admin' ? true : roleOf(req.user) ? { id: { equals: req.user!.id } } : false)
 
 export const Users: CollectionConfig = {
   slug: 'users',
-  labels: { singular: 'Team login', plural: 'Team logins' },
+  labels: { singular: 'Staff member', plural: 'Staff access' },
   admin: {
     useAsTitle: 'name',
-    defaultColumns: ['name', 'email', 'role'],
-    group: 'Site',
-    description: 'Admins can add and remove logins and see booking requests. Editors can change website content only.',
+    defaultColumns: ['name', 'email', 'role', 'active', 'updatedAt'],
+    group: 'Settings',
+    description:
+      'Give each person their own login. Admin: everything. Marketing editor: website content, photos and SEO. Front desk: booking requests only. Untick "Active" to remove someone\'s access straight away.',
   },
   auth: {
     tokenExpiration: 60 * 60 * 8, // 8-hour sessions
@@ -23,7 +22,7 @@ export const Users: CollectionConfig = {
     lockTime: 15 * 60 * 1000,
   },
   access: {
-    // The very first login (created on the welcome screen) is allowed; after that only admins add people.
+    // The very first login (made on the welcome screen) is allowed; after that only admins add staff.
     create: async ({ req }) => {
       if (roleOf(req.user) === 'admin') return true
       const { totalDocs } = await req.payload.count({ collection: 'users' })
@@ -32,17 +31,27 @@ export const Users: CollectionConfig = {
     read: adminOrSelf,
     update: adminOrSelf,
     delete: isAdmin,
-    admin: ({ req }) => Boolean(req.user),
+    // Deactivated staff cannot open the dashboard at all.
+    admin: ({ req }) => Boolean(req.user) && (req.user as { active?: boolean }).active !== false,
   },
   hooks: {
-    beforeChange: [
+    beforeValidate: [
       async ({ data, operation, req }) => {
         // Whoever creates the first login becomes an admin.
-        if (operation === 'create') {
+        if (operation === 'create' && data) {
           const { totalDocs } = await req.payload.count({ collection: 'users' })
-          if (totalDocs === 0) data.role = 'admin'
+          if (totalDocs === 0) {
+            data.role = 'admin'
+            data.active = true
+          }
         }
         return data
+      },
+    ],
+    beforeLogin: [
+      ({ user }) => {
+        if ((user as { active?: boolean }).active === false) throw new APIError('This login has been blocked. Please ask a clinic admin.', 403, null, true)
+        return user
       },
     ],
   },
@@ -53,12 +62,17 @@ export const Users: CollectionConfig = {
       type: 'select',
       required: true,
       defaultValue: 'editor',
-      options: [
-        { label: 'Admin', value: 'admin' },
-        { label: 'Editor', value: 'editor' },
-      ],
-      access: { update: isAdminField, create: isAdminField },
-      admin: { position: 'sidebar' },
+      options: ROLE_OPTIONS.map((o) => ({ ...o })),
+      access: { update: isAdminField },
+      admin: { position: 'sidebar', description: 'Only admins can change roles.' },
     },
+    {
+      name: 'active',
+      type: 'checkbox',
+      defaultValue: true,
+      access: { update: isAdminField },
+      admin: { position: 'sidebar', description: 'Untick to block this login.' },
+    },
+    { name: 'phone', type: 'text', admin: { description: 'Optional, for the team directory' } },
   ],
 }

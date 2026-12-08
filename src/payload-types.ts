@@ -410,6 +410,8 @@ export interface Award {
   createdAt: string;
 }
 /**
+ * Requests from the website booking form. Update the status as you follow up.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "enquiries".
  */
@@ -424,11 +426,15 @@ export interface Enquiry {
   message?: string | null;
   consent: boolean;
   status?: ('new' | 'contacted' | 'booked' | 'closed') | null;
+  /**
+   * Internal follow-up notes (not seen by the patient)
+   */
+  notes?: string | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
- * Admins can add and remove logins and see booking requests. Editors can change website content only.
+ * Give each person their own login. Admin: everything. Marketing editor: website content, photos and SEO. Front desk: booking requests only. Untick "Active" to remove someone's access straight away.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
@@ -436,7 +442,18 @@ export interface Enquiry {
 export interface User {
   id: number;
   name: string;
-  role: 'admin' | 'editor';
+  /**
+   * Only admins can change roles.
+   */
+  role: 'admin' | 'editor' | 'frontdesk';
+  /**
+   * Untick to block this login.
+   */
+  active?: boolean | null;
+  /**
+   * Optional, for the team directory
+   */
+  phone?: string | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -715,6 +732,7 @@ export interface EnquiriesSelect<T extends boolean = true> {
   message?: T;
   consent?: T;
   status?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -767,6 +785,8 @@ export interface MediaSelect<T extends boolean = true> {
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
   role?: T;
+  active?: T;
+  phone?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -826,6 +846,8 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Used everywhere on the website: header, footer, contact page and Google.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "settings".
  */
