@@ -30,8 +30,8 @@ export const Treatments: CollectionConfig = {
         },
         { label: 'Who it is for', fields: [{ name: 'fits', type: 'group', fields: [...sectionHeader(), cards('items'), { name: 'note', type: 'textarea' }] }] },
         { label: 'Steps', fields: [{ name: 'steps', type: 'group', fields: [...sectionHeader(), cards('items')] }] },
-        { label: 'Aftercare', fields: [{ name: 'aftercare', type: 'group', fields: [...sectionHeader(), simpleList('items')] }] },
-        { label: 'FAQ', fields: [faqs()] },
+        { label: 'Aftercare', fields: [{ name: 'aftercare', type: 'group', fields: [...sectionHeader(), simpleList('items'), image('image')] }] },
+        { label: 'FAQ', fields: [image('faqImage', 'Photo beside the questions'), faqs()] },
         {
           label: 'Side panel',
           fields: [

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getSettings, getTreatments, whatsappHref } from '@/lib/cms'
 import { WaIcon } from './ui'
+import { MobileMenu } from './MobileMenu'
 
 export async function Header() {
   const [s, treatments] = await Promise.all([getSettings(), getTreatments()])
@@ -26,9 +27,10 @@ export async function Header() {
             </Link>
           ))}
         </nav>
-        <Link href="/contact#book" className="btn btn-primary btn-sm">
+        <Link href="/contact#book" className="btn btn-primary btn-sm header-cta">
           Book a private consultation
         </Link>
+        <MobileMenu links={nav} whatsapp={whatsappHref(s)} />
       </div>
     </header>
   )

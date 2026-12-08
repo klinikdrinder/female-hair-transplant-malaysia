@@ -67,7 +67,22 @@ export const HomePage: GlobalConfig = {
           label: 'Cost',
           fields: [{ name: 'cost', type: 'group', fields: [...sectionHeader({ intro: true }), { name: 'cardLabel', type: 'text' }, { name: 'cardText', type: 'textarea' }, image('image'), { name: 'imageHint', type: 'text' }] }],
         },
-        { label: 'FAQ', fields: [faqs()] },
+        { label: 'FAQ', fields: [image('faqImage', 'Photo beside the questions'), faqs()] },
+        {
+          label: 'Closing banner',
+          fields: [
+            {
+              name: 'cta',
+              type: 'group',
+              fields: [
+                { name: 'heading', type: 'text', defaultValue: 'Ready to talk,' },
+                { name: 'accent', type: 'text', defaultValue: 'woman to woman?' },
+                { name: 'intro', type: 'textarea', defaultValue: 'Send a few photos on WhatsApp for a free first view, or book a private consultation in Subang Jaya.' },
+                image('image', 'Background photo (shown dimmed behind the text)'),
+              ],
+            },
+          ],
+        },
       ],
     },
   ],
@@ -110,7 +125,7 @@ export const AboutPage: GlobalConfig = {
         { label: 'Team', fields: [{ name: 'team', type: 'group', fields: sectionHeader() }] },
         { label: 'Values', fields: [{ name: 'values', type: 'group', fields: [...sectionHeader(), cards('items')] }] },
         { label: 'Awards', fields: [{ name: 'awards', type: 'group', fields: sectionHeader() }] },
-        { label: 'Call to action', fields: [{ name: 'cta', type: 'group', fields: sectionHeader({ intro: true }) }] },
+        { label: 'Call to action', fields: [{ name: 'cta', type: 'group', fields: [...sectionHeader({ intro: true }), image('image', 'Background photo (shown dimmed behind the text)')] }] },
       ],
     },
   ],
@@ -122,7 +137,7 @@ export const ContactPage: GlobalConfig = {
     {
       type: 'tabs',
       tabs: [
-        { label: 'Hero', fields: [hero(false)] },
+        { label: 'Hero', fields: [hero()] },
         {
           label: 'Contact cards',
           fields: [
@@ -160,5 +175,5 @@ export const ContactPage: GlobalConfig = {
 
 export const JournalPage: GlobalConfig = {
   ...base('journal', 'Journal page'),
-  fields: [hero(false)],
+  fields: [hero()],
 }

@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import type { Treatment } from '@/payload-types'
 import { asDoc, getHome, getSettings, whatsappHref } from '@/lib/cms'
 import { buildMetadata, faqJsonLd } from '@/lib/seo'
-import { Faq, Img, JsonLd, SectionHead, WaIcon } from '@/components/ui'
+import { CtaBanner, Faq, Img, JsonLd, SectionHead, WaIcon } from '@/components/ui'
 
 export async function generateMetadata(): Promise<Metadata> {
   const home = await getHome()
@@ -68,7 +68,7 @@ export default async function HomePage() {
 
       <section id="concerns" className="wrap section">
         <SectionHead {...h.concerns} />
-        <div className="grid" style={{ ['--min' as string]: '260px' }}>
+        <div className="grid swipe" style={{ ['--min' as string]: '260px' }}>
           {h.concerns?.items?.map((c) => (
             <div key={c.id} className="card">
               <Img media={c.image} hint={c.imageHint} sizes="(max-width: 820px) 100vw, 33vw" />
@@ -105,7 +105,7 @@ export default async function HomePage() {
 
       <section id="treatments" className="wrap section">
         <SectionHead {...h.treatments} />
-        <div className="grid" style={{ ['--min' as string]: '300px' }}>
+        <div className="grid swipe" style={{ ['--min' as string]: '300px' }}>
           {h.treatments?.items?.map((t) => {
             const link = asDoc<Treatment>(t.link)
             const inner = (
@@ -157,7 +157,7 @@ export default async function HomePage() {
 
       <section className="wrap section">
         <SectionHead {...h.process} />
-        <div className="grid" style={{ ['--min' as string]: '240px', gap: 32 }}>
+        <div className="grid swipe" style={{ ['--min' as string]: '240px', gap: 32 }}>
           {h.process?.steps?.map((st, i) => (
             <div key={st.id} className="step">
               <Img media={st.image} hint={st.imageHint} className="arch-sm" sizes="(max-width: 820px) 100vw, 25vw" />
@@ -189,27 +189,24 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="faq" className="wrap section">
-        <SectionHead eyebrow="Questions women ask us" heading="Frequently asked" accent="questions" />
-        <Faq items={h.faqs} />
-      </section>
-
-      <section className="band-dark">
-        <div className="wrap section" style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>
-          <h2>
-            Ready to talk, <em>woman to woman?</em>
-          </h2>
-          <p className="lead">Send a few photos on WhatsApp for a free first view, or book a private consultation in Subang Jaya.</p>
-          <div className="btn-row" style={{ justifyContent: 'center' }}>
-            <a href={wa} className="btn btn-pink">
-              <WaIcon /> WhatsApp us
-            </a>
-            <Link href="/contact#book" className="btn btn-ghost">
-              Book a consultation
-            </Link>
-          </div>
+      <section id="faq" className="wrap section split faq-split">
+        <div className="side faq-photo">
+          <Img media={h.faqImage} hint="Photo: doctor explaining a plan" className="arch" sizes="(max-width: 820px) 100vw, 420px" />
+        </div>
+        <div className="main">
+          <SectionHead eyebrow="Questions women ask us" heading="Frequently asked" accent="questions" />
+          <Faq items={h.faqs} />
         </div>
       </section>
+
+      <CtaBanner heading={h.cta?.heading} accent={h.cta?.accent} intro={h.cta?.intro} image={h.cta?.image}>
+        <a href={wa} className="btn btn-pink">
+          <WaIcon /> WhatsApp us
+        </a>
+        <Link href="/contact#book" className="btn btn-ghost">
+          Book a consultation
+        </Link>
+      </CtaBanner>
     </>
   )
 }

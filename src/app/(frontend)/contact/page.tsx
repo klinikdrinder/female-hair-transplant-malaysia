@@ -22,12 +22,17 @@ export default async function ContactPage() {
 
   return (
     <>
-      <section className="wrap section" style={{ paddingTop: 72, paddingBottom: 40 }}>
-        <SectionHead as="h1" {...c.hero} />
+      <section className="wrap section split" style={{ paddingTop: 72, paddingBottom: 56 }}>
+        <div className="main">
+          <SectionHead as="h1" {...c.hero} />
+        </div>
+        <div className="side" style={{ maxWidth: 420, marginInline: 'auto' }}>
+          <Img media={c.hero?.image} hint={c.hero?.imageHint ?? 'Photo: calm moment at home'} className="arch hero-photo" priority sizes="420px" />
+        </div>
       </section>
 
       <section className="wrap" style={{ paddingBottom: 90 }}>
-        <div className="grid" style={{ ['--min' as string]: '300px' }}>
+        <div className="grid swipe" style={{ ['--min' as string]: '300px' }}>
           {actions.map((a) => (
             <a key={a.title} href={a.href} className="card" style={a.primary ? { background: 'var(--rose)', color: '#fff', border: 0 } : undefined}>
               <Img media={a.image} hint={a.hint} sizes="(max-width: 820px) 100vw, 33vw" />

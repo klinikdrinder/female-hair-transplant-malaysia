@@ -15,7 +15,14 @@ export default async function JournalPage() {
   const [j, posts] = await Promise.all([getJournal(), getPosts()])
   return (
     <section className="wrap section" style={{ paddingTop: 72 }}>
-      <SectionHead as="h1" {...j.hero} />
+      <div className="split" style={{ marginBottom: 56 }}>
+        <div className="main">
+          <SectionHead as="h1" {...j.hero} />
+        </div>
+        <div className="side" style={{ maxWidth: 420, marginInline: 'auto' }}>
+          <Img media={j.hero?.image} hint={j.hero?.imageHint ?? 'Photo: woman with healthy long hair'} className="arch hero-photo" priority sizes="420px" />
+        </div>
+      </div>
       {posts.length === 0 ? (
         <p className="muted">New articles are coming soon.</p>
       ) : (

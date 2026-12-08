@@ -245,7 +245,15 @@ export interface Treatment {
           id?: string | null;
         }[]
       | null;
+    /**
+     * Leave empty to show a labelled placeholder
+     */
+    image?: (number | null) | Media;
   };
+  /**
+   * Photo beside the questions
+   */
+  faqImage?: (number | null) | Media;
   faqs?:
     | {
         question: string;
@@ -636,7 +644,9 @@ export interface TreatmentsSelect<T extends boolean = true> {
               text?: T;
               id?: T;
             };
+        image?: T;
       };
+  faqImage?: T;
   faqs?:
     | T
     | {
@@ -1113,6 +1123,10 @@ export interface Home {
     image?: (number | null) | Media;
     imageHint?: string | null;
   };
+  /**
+   * Photo beside the questions
+   */
+  faqImage?: (number | null) | Media;
   faqs?:
     | {
         question: string;
@@ -1120,6 +1134,15 @@ export interface Home {
         id?: string | null;
       }[]
     | null;
+  cta?: {
+    heading?: string | null;
+    accent?: string | null;
+    intro?: string | null;
+    /**
+     * Background photo (shown dimmed behind the text)
+     */
+    image?: (number | null) | Media;
+  };
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -1267,6 +1290,10 @@ export interface About {
      */
     accent?: string | null;
     intro?: string | null;
+    /**
+     * Background photo (shown dimmed behind the text)
+     */
+    image?: (number | null) | Media;
   };
   meta?: {
     title?: string | null;
@@ -1296,6 +1323,11 @@ export interface Contact {
      */
     accent?: string | null;
     intro?: string | null;
+    /**
+     * Leave empty to show a labelled placeholder
+     */
+    image?: (number | null) | Media;
+    imageHint?: string | null;
   };
   cards?: {
     whatsappImage?: (number | null) | Media;
@@ -1373,6 +1405,11 @@ export interface Journal {
      */
     accent?: string | null;
     intro?: string | null;
+    /**
+     * Leave empty to show a labelled placeholder
+     */
+    image?: (number | null) | Media;
+    imageHint?: string | null;
   };
   meta?: {
     title?: string | null;
@@ -1544,12 +1581,21 @@ export interface HomeSelect<T extends boolean = true> {
         image?: T;
         imageHint?: T;
       };
+  faqImage?: T;
   faqs?:
     | T
     | {
         question?: T;
         answer?: T;
         id?: T;
+      };
+  cta?:
+    | T
+    | {
+        heading?: T;
+        accent?: T;
+        intro?: T;
+        image?: T;
       };
   meta?:
     | T
@@ -1654,6 +1700,7 @@ export interface AboutSelect<T extends boolean = true> {
         heading?: T;
         accent?: T;
         intro?: T;
+        image?: T;
       };
   meta?:
     | T
@@ -1678,6 +1725,8 @@ export interface ContactSelect<T extends boolean = true> {
         heading?: T;
         accent?: T;
         intro?: T;
+        image?: T;
+        imageHint?: T;
       };
   cards?:
     | T
@@ -1738,6 +1787,8 @@ export interface JournalSelect<T extends boolean = true> {
         heading?: T;
         accent?: T;
         intro?: T;
+        image?: T;
+        imageHint?: T;
       };
   meta?:
     | T

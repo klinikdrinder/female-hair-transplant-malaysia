@@ -77,7 +77,7 @@ export default async function TreatmentPage({ params }: Props) {
         <div className="content">
           <section style={{ paddingTop: 90, paddingBottom: 40 }}>
             <SectionHead {...t.fits} />
-            <div className="grid" style={{ ['--min' as string]: '240px' }}>
+            <div className="grid swipe" style={{ ['--min' as string]: '240px' }}>
               {t.fits?.items?.map((f) => (
                 <div key={f.id} className="card">
                   <Img media={f.image} hint={f.imageHint} sizes="(max-width: 820px) 100vw, 25vw" />
@@ -110,6 +110,7 @@ export default async function TreatmentPage({ params }: Props) {
           {!!t.aftercare?.items?.length && (
             <section style={{ paddingTop: 50, paddingBottom: 50 }}>
               <SectionHead {...t.aftercare} />
+              <Img media={t.aftercare.image} hint="Photo: relaxed recovery at home" className="wide section-photo" sizes="(max-width: 820px) 100vw, 760px" />
               <div className="grid" style={{ ['--min' as string]: '260px', gap: 16 }}>
                 {t.aftercare.items.map((c) => (
                   <div key={c.id} className="check-card">
@@ -122,6 +123,7 @@ export default async function TreatmentPage({ params }: Props) {
 
           <section style={{ paddingTop: 50, paddingBottom: 100 }}>
             <SectionHead eyebrow="Questions" heading={t.title} accent="FAQ" />
+            <Img media={t.faqImage} hint="Photo: scalp examination" className="wide section-photo" sizes="(max-width: 820px) 100vw, 760px" />
             <Faq items={t.faqs} />
             <p className="small" style={{ marginTop: 24 }}>{s.disclaimer}</p>
           </section>

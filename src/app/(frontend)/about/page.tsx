@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { getAbout, getAwards, getSettings, getTeam, whatsappHref } from '@/lib/cms'
 import { buildMetadata } from '@/lib/seo'
-import { Img, SectionHead, WaIcon } from '@/components/ui'
+import { CtaBanner, Img, SectionHead, WaIcon } from '@/components/ui'
 
 export async function generateMetadata(): Promise<Metadata> {
   const a = await getAbout()
@@ -80,7 +80,7 @@ export default async function AboutPage() {
       {!!team.length && (
         <section className="wrap section">
           <SectionHead {...a.team} />
-          <div className="grid" style={{ ['--min' as string]: '240px', gap: 24 }}>
+          <div className="grid swipe" style={{ ['--min' as string]: '240px', gap: 24 }}>
             {team.map((m) => (
               <div key={m.id} className="stack">
                 <Img media={m.photo} hint={`Portrait of ${m.name}`} className="arch-sm" sizes="(max-width: 820px) 100vw, 25vw" />
@@ -96,7 +96,7 @@ export default async function AboutPage() {
       <section className="band-alt">
         <div className="wrap section">
           <SectionHead {...a.values} />
-          <div className="grid" style={{ ['--min' as string]: '300px' }}>
+          <div className="grid swipe" style={{ ['--min' as string]: '300px' }}>
             {a.values?.items?.map((v) => (
               <div key={v.id} className="card">
                 <Img media={v.image} hint={v.imageHint} sizes="(max-width: 820px) 100vw, 33vw" />
@@ -113,7 +113,7 @@ export default async function AboutPage() {
       {!!awards.length && (
         <section className="wrap section">
           <SectionHead {...a.awards} />
-          <div className="grid" style={{ ['--min' as string]: '220px' }}>
+          <div className="grid swipe" style={{ ['--min' as string]: '220px' }}>
             {awards.map((aw) => (
               <div key={aw.id} className="card" style={{ padding: 16, gap: 12 }}>
                 <Img media={aw.image} hint={`Photo of the ${aw.title}`} sizes="(max-width: 820px) 100vw, 25vw" />
@@ -125,22 +125,14 @@ export default async function AboutPage() {
         </section>
       )}
 
-      <section className="band-alt">
-        <div className="wrap section" style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>
-          <h2>
-            {a.cta?.heading} <em>{a.cta?.accent}</em>
-          </h2>
-          {a.cta?.intro && <p className="lead">{a.cta.intro}</p>}
-          <div className="btn-row" style={{ justifyContent: 'center' }}>
-            <a href={whatsappHref(s)} className="btn btn-primary">
-              <WaIcon /> Free hair assessment on WhatsApp
-            </a>
-            <Link href="/contact#book" className="btn btn-ghost">
-              Book a consultation
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CtaBanner heading={a.cta?.heading} accent={a.cta?.accent} intro={a.cta?.intro} image={a.cta?.image}>
+        <a href={whatsappHref(s)} className="btn btn-pink">
+          <WaIcon /> Free hair assessment on WhatsApp
+        </a>
+        <Link href="/contact#book" className="btn btn-ghost">
+          Book a consultation
+        </Link>
+      </CtaBanner>
     </>
   )
 }

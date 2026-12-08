@@ -163,11 +163,13 @@ const homeChanged = [
     'Treatment & aftercare': 'recovery',
   }),
   fillOne(home.cost, 'image', 'reception'),
+  fillOne(home, 'faqImage', 'tablet'),
+  fillOne(home.cta, 'image', 'lounge'),
 ].some(Boolean)
 if (homeChanged) {
   await payload.updateGlobal({
     slug: 'home',
-    data: { hero: home.hero, concerns: home.concerns, why: home.why, treatments: home.treatments, doctor: home.doctor, process: home.process, cost: home.cost },
+    data: { hero: home.hero, concerns: home.concerns, why: home.why, treatments: home.treatments, doctor: home.doctor, process: home.process, cost: home.cost, faqImage: home.faqImage, cta: home.cta },
   })
   log('home page photos placed')
 }
@@ -179,9 +181,10 @@ const aboutChanged = [
   fillOne(about.story, 'image', 'room'),
   fillOne(about.founder, 'image', 'drTheatre'),
   fill(about.values?.items, { 'Diagnosis first': 'scope', 'Privacy, always': 'reception', 'Honest expectations': 'plan' }),
+  fillOne(about.cta, 'image', 'reception'),
 ].some(Boolean)
 if (aboutChanged) {
-  await payload.updateGlobal({ slug: 'about', data: { hero: about.hero, story: about.story, founder: about.founder, values: about.values } })
+  await payload.updateGlobal({ slug: 'about', data: { hero: about.hero, story: about.story, founder: about.founder, values: about.values, cta: about.cta } })
   log('about page photos placed')
 }
 
@@ -200,10 +203,18 @@ const contactChanged = [
   fillOne(contact.cards, 'visitImage', 'entrance'),
   fillOne(contact.visit, 'image', 'lounge'),
   fillOne(contact.booking, 'asideImage', 'room'),
+  fillOne(contact.hero, 'image', 'recovery'),
 ].some(Boolean)
 if (contactChanged) {
-  await payload.updateGlobal({ slug: 'contact', data: { cards: contact.cards, visit: contact.visit, booking: contact.booking } })
+  await payload.updateGlobal({ slug: 'contact', data: { hero: contact.hero, cards: contact.cards, visit: contact.visit, booking: contact.booking } })
   log('contact page photos placed')
+}
+
+// ---------- Journal ----------
+const journal = await payload.findGlobal({ slug: 'journal', depth: 0 })
+if (fillOne(journal.hero, 'image', 'brushing')) {
+  await payload.updateGlobal({ slug: 'journal', data: { hero: journal.hero } })
+  log('journal photo placed')
 }
 
 // ---------- Treatment page ----------
@@ -212,6 +223,8 @@ if (t) {
   const tChanged = [
     fillOne(t, 'heroImage', 'donor'),
     fillOne(t, 'cardImage', 'room'),
+    fillOne(t.aftercare, 'image', 'recovery'),
+    fillOne(t, 'faqImage', 'scope'),
     fill(t.fits?.items, { 'High forehead': 'hairline', 'Temple recession': 'temple', 'Traction loss': 'traction', 'Scars and gaps': 'sidepart' }),
     fill(t.steps?.items, {
       'Design your hairline': 'marker',
@@ -222,7 +235,7 @@ if (t) {
     }),
   ].some(Boolean)
   if (tChanged) {
-    await payload.update({ collection: 'treatments', id: t.id, data: { heroImage: t.heroImage, cardImage: t.cardImage, fits: t.fits, steps: t.steps } })
+    await payload.update({ collection: 'treatments', id: t.id, data: { heroImage: t.heroImage, cardImage: t.cardImage, fits: t.fits, steps: t.steps, aftercare: t.aftercare, faqImage: t.faqImage } })
     log('treatment page photos placed')
   }
 }

@@ -118,3 +118,37 @@ export function JsonLd({ data }: { data: object | null }) {
   if (!data) return null
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
 }
+
+/** Closing banner with a dimmed background photo. */
+export function CtaBanner({
+  heading,
+  accent,
+  intro,
+  image,
+  children,
+}: {
+  heading?: string | null
+  accent?: string | null
+  intro?: string | null
+  image?: unknown
+  children: ReactNode
+}) {
+  const m = asMedia(image)
+  return (
+    <section className="cta-banner">
+      {m?.url && (
+        <Image src={m.url.replace(/^https?:\/\/[^/]+(?=\/api\/media\/)/, '')} alt="" fill sizes="100vw" style={{ objectFit: 'cover' }} />
+      )}
+      <div className="cta-banner__shade" aria-hidden="true" />
+      <div className="wrap cta-banner__inner">
+        <h2>
+          {heading} {accent && <em>{accent}</em>}
+        </h2>
+        {intro && <p className="lead">{intro}</p>}
+        <div className="btn-row" style={{ justifyContent: 'center' }}>
+          {children}
+        </div>
+      </div>
+    </section>
+  )
+}

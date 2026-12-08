@@ -160,7 +160,7 @@ export default async function ArticlePage({ params }: Props) {
         <section className="band-alt">
           <div className="wrap section">
             <SectionHead eyebrow="Keep reading" heading="More from the" accent="journal." />
-            <div className="grid" style={{ ['--min' as string]: '300px' }}>
+            <div className="grid swipe" style={{ ['--min' as string]: '300px' }}>
               {related.map((r) => (
                 <Link key={r.id} href={`/journal/${r.slug}`} className="card">
                   <Img media={r.cover} hint={r.coverHint} sizes="(max-width: 820px) 100vw, 33vw" />
