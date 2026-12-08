@@ -27,7 +27,16 @@ export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
   admin: {
     user: Users.slug,
-    meta: { titleSuffix: ' — Website CMS' },
+    avatar: 'default',
+    meta: { titleSuffix: ' — Website CMS', icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/icon.svg' }] },
+    components: {
+      graphics: {
+        Icon: '/components/admin/Graphics#AdminIcon',
+        Logo: '/components/admin/Graphics#AdminLogo',
+      },
+      beforeDashboard: ['/components/admin/Dashboard#AdminDashboard'],
+      afterNavLinks: ['/components/admin/Dashboard#ViewSiteLink'],
+    },
     importMap: { baseDir: path.resolve(dirname) },
   },
   collections: [Treatments, Posts, Team, Awards, Enquiries, Media, Users],

@@ -1,0 +1,33 @@
+/* Brand touches for the CMS (/admin), matching the website. */
+:root {
+  --brand-rose: #9c3d54;
+  --brand-rose-dark: #6e2438;
+}
+
+/* Primary buttons in the website's rose, in both light and dark mode. */
+.btn--style-primary {
+  --bg-color: var(--brand-rose);
+  --hover-bg: var(--brand-rose-dark);
+  --color: #fff;
+  --hover-color: #fff;
+}
+
+/* Headings in a serif, like the site. */
+.doc-header__title,
+.list-header h1,
+.dashboard h1,
+.login__brand + h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+}
+
+/* Active nav item and links in brand colour. */
+.nav__link--active,
+.nav__link:hover {
+  color: var(--brand-rose);
+}
+
+/* Soft blush backdrop on the light theme. */
+html[data-theme='light'] {
+  --theme-bg: #fbf7f3;
+}

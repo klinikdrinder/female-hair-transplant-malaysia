@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { isAdmin } from './Users'
 import { cards, faqs, image, sectionHeader, simpleList, slugField, stats } from '../fields/helpers'
 import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidate'
 
@@ -116,9 +117,10 @@ export const Enquiries: CollectionConfig = {
   admin: { useAsTitle: 'name', group: 'Clinic', defaultColumns: ['name', 'phone', 'concern', 'status', 'createdAt'] },
   access: {
     create: () => true, // the website booking form
-    read: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
+    // Patient details: admins only (see Team logins).
+    read: isAdmin,
+    update: isAdmin,
+    delete: isAdmin,
   },
   fields: [
     { name: 'name', type: 'text', required: true, maxLength: 120 },
