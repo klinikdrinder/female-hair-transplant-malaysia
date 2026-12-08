@@ -48,7 +48,7 @@ SEO built in: per-page titles and descriptions, Open Graph share images, canonic
 1. **Database.** In the Supabase project, the CMS uses the `fht_cms` schema and a login role that can only use that schema. Its connection string (Supavisor pooler, port 6543) goes in `DATABASE_URL`.
 2. **Import the repo** into Vercel (team klinikdrinder). The framework is detected as Next.js.
 3. **Connect a Blob store** to the project (Storage → Blob). This adds `BLOB_READ_WRITE_TOKEN`.
-4. **Environment variables** (see `.env.example`): `DATABASE_URL`, `DATABASE_SCHEMA=fht_cms`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`. If the build reports a certificate error, add `DATABASE_CA_CERT`.
+4. **Environment variables** (see `.env.example`): `DATABASE_URL`, `DATABASE_SCHEMA=fht_cms`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`. Supabase's root certificate is built in (`src/certs/supabase-ca.ts`), so the connection is encrypted and verified.
 5. **Deploy.** The first deploy creates the CMS tables automatically (Payload migrations).
 6. **Create your admin login** at `https://<your-site>/admin`. The first visit asks you to create the first user.
 7. **Starter content** (optional, recommended), once:

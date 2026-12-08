@@ -13,6 +13,7 @@ import { Awards, Enquiries, Posts, Team, Treatments } from './collections/Conten
 import { Settings } from './globals/Settings'
 import { AboutPage, ContactPage, HomePage, JournalPage } from './globals/Pages'
 import { migrations } from './migrations'
+import { SUPABASE_ROOT_CA } from './certs/supabase-ca'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -51,8 +52,10 @@ export default buildConfig({
     schemaName: process.env.DATABASE_SCHEMA || 'fht_cms',
     pool: {
       connectionString,
-      // Optional: Supabase's root certificate (Dashboard → Database → SSL), so the connection is verified against it.
-      ...(process.env.DATABASE_CA_CERT ? { ssl: { ca: process.env.DATABASE_CA_CERT.replace(/\\n/g, '\n') } } : {}),
+      // Encrypted and verified for Supabase (its root certificate is built in); plain for a local database.
+      ...(/supabase\.(com|co)/.test(connectionString)
+        ? { ssl: { ca: process.env.DATABASE_CA_CERT?.replace(/\\n/g, '\n') || SUPABASE_ROOT_CA } }
+        : {}),
     },
     prodMigrations: migrations,
     // Schema changes only through migrations (npm run payload migrate:create), never auto-pushed.
