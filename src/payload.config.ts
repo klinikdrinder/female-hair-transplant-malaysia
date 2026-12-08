@@ -77,7 +77,8 @@ export default buildConfig({
       enabled: useBlob,
       // Keep the storage columns in the database schema even when Blob is off (local), so migrations match production.
       alwaysInsertFields: true,
-      collections: { media: { prefix: 'fht-media' } },
+      // Photos are public anyway: serve them straight from Blob's CDN instead of through the site.
+      collections: { media: { prefix: 'fht-media', disablePayloadAccessControl: true } },
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
     }),
   ],
