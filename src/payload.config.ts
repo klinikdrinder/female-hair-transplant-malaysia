@@ -60,6 +60,8 @@ export default buildConfig({
     prodMigrations: migrations,
     // Schema changes only through migrations (npm run payload migrate:create), never auto-pushed.
     push: false,
+    // Never try to create databases: the database and schema are prepared by an admin.
+    disableCreateDatabase: true,
   }),
   sharp,
   plugins: [

@@ -2,7 +2,12 @@ import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
 
 export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`
-   CREATE SCHEMA IF NOT EXISTS "fht_cms";
+   -- The schema is normally created once by a database admin; the website's own login may not create schemas.
+  DO $$ BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'fht_cms') THEN
+      CREATE SCHEMA "fht_cms";
+    END IF;
+  END $$;
   CREATE TYPE "fht_cms"."enum_posts_category" AS ENUM('hair-loss', 'hormones', 'hair-care', 'treatments', 'news');
   CREATE TYPE "fht_cms"."enum_posts_status" AS ENUM('draft', 'published');
   CREATE TYPE "fht_cms"."enum__posts_v_version_category" AS ENUM('hair-loss', 'hormones', 'hair-care', 'treatments', 'news');
