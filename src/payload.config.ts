@@ -1,7 +1,7 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { seoPlugin } from '@payloadcms/plugin-seo'
-import { s3Storage } from '@payloadcms/storage-s3'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
@@ -20,8 +20,8 @@ const dirname = path.dirname(filename)
 // Supabase on Vercel provides POSTGRES_URL; DATABASE_URL overrides it.
 const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL || ''
 
-// Images go to Supabase Storage (S3-compatible) when these are set; otherwise to local disk (development only).
-const useS3 = Boolean(process.env.S3_BUCKET)
+// Images go to Vercel Blob when the project has a Blob store connected; otherwise to local disk (development only).
+const useBlob = Boolean(process.env.BLOB_READ_WRITE_TOKEN)
 
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
@@ -36,6 +36,8 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
+    // All CMS tables live in their own Postgres schema, apart from anything else in the database.
+    schemaName: process.env.DATABASE_SCHEMA || 'fht_cms',
     pool: {
       connectionString,
       // Optional: Supabase's root certificate (Dashboard → Database → SSL), so the connection is verified against it.
@@ -55,19 +57,10 @@ export default buildConfig({
       generateTitle: ({ doc }) => `${(doc as { title?: string })?.title ?? ''} | Female Hair Transplant Malaysia`,
       generateDescription: ({ doc }) => String((doc as { excerpt?: string; intro?: string })?.excerpt ?? (doc as { intro?: string })?.intro ?? ''),
     }),
-    s3Storage({
-      enabled: useS3,
-      collections: { media: true },
-      bucket: process.env.S3_BUCKET || '',
-      config: {
-        endpoint: process.env.S3_ENDPOINT,
-        region: process.env.S3_REGION || 'ap-southeast-1',
-        forcePathStyle: true,
-        credentials: {
-          accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
-          secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
-        },
-      },
+    vercelBlobStorage({
+      enabled: useBlob,
+      collections: { media: { prefix: 'fht-media' } },
+      token: process.env.BLOB_READ_WRITE_TOKEN || '',
     }),
   ],
 })

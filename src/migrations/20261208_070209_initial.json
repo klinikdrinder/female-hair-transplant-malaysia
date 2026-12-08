@@ -2,9 +2,9 @@
   "version": "7",
   "dialect": "postgresql",
   "tables": {
-    "public.treatments_stats": {
+    "fht_cms.treatments_stats": {
       "name": "treatments_stats",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -74,6 +74,7 @@
           "name": "treatments_stats_parent_id_fk",
           "tableFrom": "treatments_stats",
           "tableTo": "treatments",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -90,9 +91,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.treatments_fits_items": {
+    "fht_cms.treatments_fits_items": {
       "name": "treatments_fits_items",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -189,6 +190,7 @@
           "name": "treatments_fits_items_image_id_media_id_fk",
           "tableFrom": "treatments_fits_items",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "image_id"
           ],
@@ -202,6 +204,7 @@
           "name": "treatments_fits_items_parent_id_fk",
           "tableFrom": "treatments_fits_items",
           "tableTo": "treatments",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -218,9 +221,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.treatments_steps_items": {
+    "fht_cms.treatments_steps_items": {
       "name": "treatments_steps_items",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -317,6 +320,7 @@
           "name": "treatments_steps_items_image_id_media_id_fk",
           "tableFrom": "treatments_steps_items",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "image_id"
           ],
@@ -330,6 +334,7 @@
           "name": "treatments_steps_items_parent_id_fk",
           "tableFrom": "treatments_steps_items",
           "tableTo": "treatments",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -346,9 +351,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.treatments_aftercare_items": {
+    "fht_cms.treatments_aftercare_items": {
       "name": "treatments_aftercare_items",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -412,6 +417,7 @@
           "name": "treatments_aftercare_items_parent_id_fk",
           "tableFrom": "treatments_aftercare_items",
           "tableTo": "treatments",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -428,9 +434,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.treatments_faqs": {
+    "fht_cms.treatments_faqs": {
       "name": "treatments_faqs",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -500,6 +506,7 @@
           "name": "treatments_faqs_parent_id_fk",
           "tableFrom": "treatments_faqs",
           "tableTo": "treatments",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -516,9 +523,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.treatments": {
+    "fht_cms.treatments": {
       "name": "treatments",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -811,6 +818,7 @@
           "name": "treatments_hero_image_id_media_id_fk",
           "tableFrom": "treatments",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "hero_image_id"
           ],
@@ -824,6 +832,7 @@
           "name": "treatments_card_image_id_media_id_fk",
           "tableFrom": "treatments",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "card_image_id"
           ],
@@ -837,6 +846,7 @@
           "name": "treatments_related_post_id_posts_id_fk",
           "tableFrom": "treatments",
           "tableTo": "posts",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "related_post_id"
           ],
@@ -850,6 +860,7 @@
           "name": "treatments_meta_image_id_media_id_fk",
           "tableFrom": "treatments",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "meta_image_id"
           ],
@@ -866,9 +877,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.treatments_rels": {
+    "fht_cms.treatments_rels": {
       "name": "treatments_rels",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -968,6 +979,7 @@
           "name": "treatments_rels_parent_fk",
           "tableFrom": "treatments_rels",
           "tableTo": "treatments",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "parent_id"
           ],
@@ -981,6 +993,7 @@
           "name": "treatments_rels_treatments_fk",
           "tableFrom": "treatments_rels",
           "tableTo": "treatments",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "treatments_id"
           ],
@@ -997,9 +1010,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.posts_faqs": {
+    "fht_cms.posts_faqs": {
       "name": "posts_faqs",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -1069,6 +1082,7 @@
           "name": "posts_faqs_parent_id_fk",
           "tableFrom": "posts_faqs",
           "tableTo": "posts",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -1085,9 +1099,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.posts": {
+    "fht_cms.posts": {
       "name": "posts",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -1116,7 +1130,7 @@
         "category": {
           "name": "category",
           "type": "enum_posts_category",
-          "typeSchema": "public",
+          "typeSchema": "fht_cms",
           "primaryKey": false,
           "notNull": false,
           "default": "'hair-loss'"
@@ -1207,7 +1221,7 @@
         "_status": {
           "name": "_status",
           "type": "enum_posts_status",
-          "typeSchema": "public",
+          "typeSchema": "fht_cms",
           "primaryKey": false,
           "notNull": false,
           "default": "'draft'"
@@ -1325,6 +1339,7 @@
           "name": "posts_cover_id_media_id_fk",
           "tableFrom": "posts",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "cover_id"
           ],
@@ -1338,6 +1353,7 @@
           "name": "posts_author_id_team_id_fk",
           "tableFrom": "posts",
           "tableTo": "team",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "author_id"
           ],
@@ -1351,6 +1367,7 @@
           "name": "posts_meta_image_id_media_id_fk",
           "tableFrom": "posts",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "meta_image_id"
           ],
@@ -1367,9 +1384,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public._posts_v_version_faqs": {
+    "fht_cms._posts_v_version_faqs": {
       "name": "_posts_v_version_faqs",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -1445,6 +1462,7 @@
           "name": "_posts_v_version_faqs_parent_id_fk",
           "tableFrom": "_posts_v_version_faqs",
           "tableTo": "_posts_v",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -1461,9 +1479,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public._posts_v": {
+    "fht_cms._posts_v": {
       "name": "_posts_v",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -1498,7 +1516,7 @@
         "version_category": {
           "name": "version_category",
           "type": "enum__posts_v_version_category",
-          "typeSchema": "public",
+          "typeSchema": "fht_cms",
           "primaryKey": false,
           "notNull": false,
           "default": "'hair-loss'"
@@ -1587,7 +1605,7 @@
         "version__status": {
           "name": "version__status",
           "type": "enum__posts_v_version_status",
-          "typeSchema": "public",
+          "typeSchema": "fht_cms",
           "primaryKey": false,
           "notNull": false,
           "default": "'draft'"
@@ -1785,6 +1803,7 @@
           "name": "_posts_v_parent_id_posts_id_fk",
           "tableFrom": "_posts_v",
           "tableTo": "posts",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "parent_id"
           ],
@@ -1798,6 +1817,7 @@
           "name": "_posts_v_version_cover_id_media_id_fk",
           "tableFrom": "_posts_v",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "version_cover_id"
           ],
@@ -1811,6 +1831,7 @@
           "name": "_posts_v_version_author_id_team_id_fk",
           "tableFrom": "_posts_v",
           "tableTo": "team",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "version_author_id"
           ],
@@ -1824,6 +1845,7 @@
           "name": "_posts_v_version_meta_image_id_media_id_fk",
           "tableFrom": "_posts_v",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "version_meta_image_id"
           ],
@@ -1840,9 +1862,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.team": {
+    "fht_cms.team": {
       "name": "team",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -1955,6 +1977,7 @@
           "name": "team_photo_id_media_id_fk",
           "tableFrom": "team",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "photo_id"
           ],
@@ -1971,9 +1994,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.awards": {
+    "fht_cms.awards": {
       "name": "awards",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -2073,6 +2096,7 @@
           "name": "awards_image_id_media_id_fk",
           "tableFrom": "awards",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "image_id"
           ],
@@ -2089,9 +2113,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.enquiries": {
+    "fht_cms.enquiries": {
       "name": "enquiries",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -2151,7 +2175,7 @@
         "status": {
           "name": "status",
           "type": "enum_enquiries_status",
-          "typeSchema": "public",
+          "typeSchema": "fht_cms",
           "primaryKey": false,
           "notNull": false,
           "default": "'new'"
@@ -2210,9 +2234,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.media": {
+    "fht_cms.media": {
       "name": "media",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -2451,9 +2475,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.users_sessions": {
+    "fht_cms.users_sessions": {
       "name": "users_sessions",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -2523,6 +2547,7 @@
           "name": "users_sessions_parent_id_fk",
           "tableFrom": "users_sessions",
           "tableTo": "users",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -2539,9 +2564,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.users": {
+    "fht_cms.users": {
       "name": "users",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -2667,9 +2692,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.payload_kv": {
+    "fht_cms.payload_kv": {
       "name": "payload_kv",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -2714,9 +2739,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.payload_locked_documents": {
+    "fht_cms.payload_locked_documents": {
       "name": "payload_locked_documents",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -2799,9 +2824,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.payload_locked_documents_rels": {
+    "fht_cms.payload_locked_documents_rels": {
       "name": "payload_locked_documents_rels",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -3027,6 +3052,7 @@
           "name": "payload_locked_documents_rels_parent_fk",
           "tableFrom": "payload_locked_documents_rels",
           "tableTo": "payload_locked_documents",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "parent_id"
           ],
@@ -3040,6 +3066,7 @@
           "name": "payload_locked_documents_rels_treatments_fk",
           "tableFrom": "payload_locked_documents_rels",
           "tableTo": "treatments",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "treatments_id"
           ],
@@ -3053,6 +3080,7 @@
           "name": "payload_locked_documents_rels_posts_fk",
           "tableFrom": "payload_locked_documents_rels",
           "tableTo": "posts",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "posts_id"
           ],
@@ -3066,6 +3094,7 @@
           "name": "payload_locked_documents_rels_team_fk",
           "tableFrom": "payload_locked_documents_rels",
           "tableTo": "team",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "team_id"
           ],
@@ -3079,6 +3108,7 @@
           "name": "payload_locked_documents_rels_awards_fk",
           "tableFrom": "payload_locked_documents_rels",
           "tableTo": "awards",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "awards_id"
           ],
@@ -3092,6 +3122,7 @@
           "name": "payload_locked_documents_rels_enquiries_fk",
           "tableFrom": "payload_locked_documents_rels",
           "tableTo": "enquiries",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "enquiries_id"
           ],
@@ -3105,6 +3136,7 @@
           "name": "payload_locked_documents_rels_media_fk",
           "tableFrom": "payload_locked_documents_rels",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "media_id"
           ],
@@ -3118,6 +3150,7 @@
           "name": "payload_locked_documents_rels_users_fk",
           "tableFrom": "payload_locked_documents_rels",
           "tableTo": "users",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "users_id"
           ],
@@ -3134,9 +3167,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.payload_preferences": {
+    "fht_cms.payload_preferences": {
       "name": "payload_preferences",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -3225,9 +3258,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.payload_preferences_rels": {
+    "fht_cms.payload_preferences_rels": {
       "name": "payload_preferences_rels",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -3327,6 +3360,7 @@
           "name": "payload_preferences_rels_parent_fk",
           "tableFrom": "payload_preferences_rels",
           "tableTo": "payload_preferences",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "parent_id"
           ],
@@ -3340,6 +3374,7 @@
           "name": "payload_preferences_rels_users_fk",
           "tableFrom": "payload_preferences_rels",
           "tableTo": "users",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "users_id"
           ],
@@ -3356,9 +3391,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.payload_migrations": {
+    "fht_cms.payload_migrations": {
       "name": "payload_migrations",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -3432,9 +3467,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.settings": {
+    "fht_cms.settings": {
       "name": "settings",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -3628,6 +3663,7 @@
           "name": "settings_default_share_image_id_media_id_fk",
           "tableFrom": "settings",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "default_share_image_id"
           ],
@@ -3644,9 +3680,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.home_trust_points": {
+    "fht_cms.home_trust_points": {
       "name": "home_trust_points",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -3710,6 +3746,7 @@
           "name": "home_trust_points_parent_id_fk",
           "tableFrom": "home_trust_points",
           "tableTo": "home",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -3726,9 +3763,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.home_stats": {
+    "fht_cms.home_stats": {
       "name": "home_stats",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -3798,6 +3835,7 @@
           "name": "home_stats_parent_id_fk",
           "tableFrom": "home_stats",
           "tableTo": "home",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -3814,9 +3852,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.home_concerns_items": {
+    "fht_cms.home_concerns_items": {
       "name": "home_concerns_items",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -3913,6 +3951,7 @@
           "name": "home_concerns_items_image_id_media_id_fk",
           "tableFrom": "home_concerns_items",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "image_id"
           ],
@@ -3926,6 +3965,7 @@
           "name": "home_concerns_items_parent_id_fk",
           "tableFrom": "home_concerns_items",
           "tableTo": "home",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -3942,9 +3982,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.home_why_items": {
+    "fht_cms.home_why_items": {
       "name": "home_why_items",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -4041,6 +4081,7 @@
           "name": "home_why_items_image_id_media_id_fk",
           "tableFrom": "home_why_items",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "image_id"
           ],
@@ -4054,6 +4095,7 @@
           "name": "home_why_items_parent_id_fk",
           "tableFrom": "home_why_items",
           "tableTo": "home",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -4070,9 +4112,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.home_treatments_items": {
+    "fht_cms.home_treatments_items": {
       "name": "home_treatments_items",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -4202,6 +4244,7 @@
           "name": "home_treatments_items_link_id_treatments_id_fk",
           "tableFrom": "home_treatments_items",
           "tableTo": "treatments",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "link_id"
           ],
@@ -4215,6 +4258,7 @@
           "name": "home_treatments_items_image_id_media_id_fk",
           "tableFrom": "home_treatments_items",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "image_id"
           ],
@@ -4228,6 +4272,7 @@
           "name": "home_treatments_items_parent_id_fk",
           "tableFrom": "home_treatments_items",
           "tableTo": "home",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -4244,9 +4289,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.home_doctor_credentials": {
+    "fht_cms.home_doctor_credentials": {
       "name": "home_doctor_credentials",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -4310,6 +4355,7 @@
           "name": "home_doctor_credentials_parent_id_fk",
           "tableFrom": "home_doctor_credentials",
           "tableTo": "home",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -4326,9 +4372,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.home_process_steps": {
+    "fht_cms.home_process_steps": {
       "name": "home_process_steps",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -4425,6 +4471,7 @@
           "name": "home_process_steps_image_id_media_id_fk",
           "tableFrom": "home_process_steps",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "image_id"
           ],
@@ -4438,6 +4485,7 @@
           "name": "home_process_steps_parent_id_fk",
           "tableFrom": "home_process_steps",
           "tableTo": "home",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -4454,9 +4502,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.home_faqs": {
+    "fht_cms.home_faqs": {
       "name": "home_faqs",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -4526,6 +4574,7 @@
           "name": "home_faqs_parent_id_fk",
           "tableFrom": "home_faqs",
           "tableTo": "home",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -4542,9 +4591,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.home": {
+    "fht_cms.home": {
       "name": "home",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -4860,6 +4909,7 @@
           "name": "home_hero_image_id_media_id_fk",
           "tableFrom": "home",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "hero_image_id"
           ],
@@ -4873,6 +4923,7 @@
           "name": "home_doctor_image_id_media_id_fk",
           "tableFrom": "home",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "doctor_image_id"
           ],
@@ -4886,6 +4937,7 @@
           "name": "home_cost_image_id_media_id_fk",
           "tableFrom": "home",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "cost_image_id"
           ],
@@ -4899,6 +4951,7 @@
           "name": "home_meta_image_id_media_id_fk",
           "tableFrom": "home",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "meta_image_id"
           ],
@@ -4915,9 +4968,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.about_stats": {
+    "fht_cms.about_stats": {
       "name": "about_stats",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -4987,6 +5040,7 @@
           "name": "about_stats_parent_id_fk",
           "tableFrom": "about_stats",
           "tableTo": "about",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -5003,9 +5057,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.about_story_paragraphs": {
+    "fht_cms.about_story_paragraphs": {
       "name": "about_story_paragraphs",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -5069,6 +5123,7 @@
           "name": "about_story_paragraphs_parent_id_fk",
           "tableFrom": "about_story_paragraphs",
           "tableTo": "about",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -5085,9 +5140,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.about_founder_credentials": {
+    "fht_cms.about_founder_credentials": {
       "name": "about_founder_credentials",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -5151,6 +5206,7 @@
           "name": "about_founder_credentials_parent_id_fk",
           "tableFrom": "about_founder_credentials",
           "tableTo": "about",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -5167,9 +5223,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.about_values_items": {
+    "fht_cms.about_values_items": {
       "name": "about_values_items",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -5266,6 +5322,7 @@
           "name": "about_values_items_image_id_media_id_fk",
           "tableFrom": "about_values_items",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "image_id"
           ],
@@ -5279,6 +5336,7 @@
           "name": "about_values_items_parent_id_fk",
           "tableFrom": "about_values_items",
           "tableTo": "about",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -5295,9 +5353,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.about": {
+    "fht_cms.about": {
       "name": "about",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -5595,6 +5653,7 @@
           "name": "about_hero_image_id_media_id_fk",
           "tableFrom": "about",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "hero_image_id"
           ],
@@ -5608,6 +5667,7 @@
           "name": "about_story_image_id_media_id_fk",
           "tableFrom": "about",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "story_image_id"
           ],
@@ -5621,6 +5681,7 @@
           "name": "about_founder_image_id_media_id_fk",
           "tableFrom": "about",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "founder_image_id"
           ],
@@ -5634,6 +5695,7 @@
           "name": "about_meta_image_id_media_id_fk",
           "tableFrom": "about",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "meta_image_id"
           ],
@@ -5650,9 +5712,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.contact_booking_concern_options": {
+    "fht_cms.contact_booking_concern_options": {
       "name": "contact_booking_concern_options",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -5716,6 +5778,7 @@
           "name": "contact_booking_concern_options_parent_id_fk",
           "tableFrom": "contact_booking_concern_options",
           "tableTo": "contact",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -5732,9 +5795,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.contact_booking_good_to_know": {
+    "fht_cms.contact_booking_good_to_know": {
       "name": "contact_booking_good_to_know",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "_order": {
           "name": "_order",
@@ -5798,6 +5861,7 @@
           "name": "contact_booking_good_to_know_parent_id_fk",
           "tableFrom": "contact_booking_good_to_know",
           "tableTo": "contact",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "_parent_id"
           ],
@@ -5814,9 +5878,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.contact": {
+    "fht_cms.contact": {
       "name": "contact",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -6048,6 +6112,7 @@
           "name": "contact_cards_whatsapp_image_id_media_id_fk",
           "tableFrom": "contact",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "cards_whatsapp_image_id"
           ],
@@ -6061,6 +6126,7 @@
           "name": "contact_cards_call_image_id_media_id_fk",
           "tableFrom": "contact",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "cards_call_image_id"
           ],
@@ -6074,6 +6140,7 @@
           "name": "contact_cards_visit_image_id_media_id_fk",
           "tableFrom": "contact",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "cards_visit_image_id"
           ],
@@ -6087,6 +6154,7 @@
           "name": "contact_visit_image_id_media_id_fk",
           "tableFrom": "contact",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "visit_image_id"
           ],
@@ -6100,6 +6168,7 @@
           "name": "contact_booking_aside_image_id_media_id_fk",
           "tableFrom": "contact",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "booking_aside_image_id"
           ],
@@ -6113,6 +6182,7 @@
           "name": "contact_meta_image_id_media_id_fk",
           "tableFrom": "contact",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "meta_image_id"
           ],
@@ -6129,9 +6199,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.journal": {
+    "fht_cms.journal": {
       "name": "journal",
-      "schema": "",
+      "schema": "fht_cms",
       "columns": {
         "id": {
           "name": "id",
@@ -6216,6 +6286,7 @@
           "name": "journal_meta_image_id_media_id_fk",
           "tableFrom": "journal",
           "tableTo": "media",
+          "schemaTo": "fht_cms",
           "columnsFrom": [
             "meta_image_id"
           ],
@@ -6234,9 +6305,9 @@
     }
   },
   "enums": {
-    "public.enum_posts_category": {
+    "fht_cms.enum_posts_category": {
       "name": "enum_posts_category",
-      "schema": "public",
+      "schema": "fht_cms",
       "values": [
         "hair-loss",
         "hormones",
@@ -6245,17 +6316,17 @@
         "news"
       ]
     },
-    "public.enum_posts_status": {
+    "fht_cms.enum_posts_status": {
       "name": "enum_posts_status",
-      "schema": "public",
+      "schema": "fht_cms",
       "values": [
         "draft",
         "published"
       ]
     },
-    "public.enum__posts_v_version_category": {
+    "fht_cms.enum__posts_v_version_category": {
       "name": "enum__posts_v_version_category",
-      "schema": "public",
+      "schema": "fht_cms",
       "values": [
         "hair-loss",
         "hormones",
@@ -6264,17 +6335,17 @@
         "news"
       ]
     },
-    "public.enum__posts_v_version_status": {
+    "fht_cms.enum__posts_v_version_status": {
       "name": "enum__posts_v_version_status",
-      "schema": "public",
+      "schema": "fht_cms",
       "values": [
         "draft",
         "published"
       ]
     },
-    "public.enum_enquiries_status": {
+    "fht_cms.enum_enquiries_status": {
       "name": "enum_enquiries_status",
-      "schema": "public",
+      "schema": "fht_cms",
       "values": [
         "new",
         "contacted",
@@ -6283,7 +6354,9 @@
       ]
     }
   },
-  "schemas": {},
+  "schemas": {
+    "fht_cms": "fht_cms"
+  },
   "sequences": {},
   "roles": {},
   "policies": {},
@@ -6293,6 +6366,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "5d3892d4-c969-4d1c-b0e2-fe8bbc6df190",
+  "id": "4f82944c-f434-469f-ae24-b232effd0f6b",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

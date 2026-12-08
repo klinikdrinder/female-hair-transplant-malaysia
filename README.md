@@ -4,8 +4,8 @@ Women-only hair restoration website for the Subang Jaya clinic.
 
 - **Site:** Next.js 16 (App Router)
 - **CMS:** Payload 3, built into the same app at **/admin**
-- **Database:** your Supabase Postgres
-- **Images:** Supabase Storage
+- **Database:** Supabase project `medex-archive` (ejsflsdsrsrwfjsndvgq), in its own `fht_cms` schema with its own database role. Nothing else in that database is touched.
+- **Images:** Vercel Blob
 - **Hosting:** Vercel
 
 ## What the team can change in the CMS (/admin)
@@ -30,24 +30,20 @@ SEO built in: per-page titles and descriptions, Open Graph share images, canonic
 
 ## Go live on Vercel (one time)
 
-1. **Import the repo.** Vercel → Add New → Project → pick this GitHub repo. The framework is detected as Next.js.
-2. **Connect Supabase.** Your team already has the Supabase integration. In the project, go to Storage (or Integrations) and connect your Supabase database. This adds `POSTGRES_URL` and the other database variables automatically.
-3. **Create the image bucket.** In Supabase: Storage → New bucket → name it `media`. Then Storage → Settings → S3 Connection → copy the endpoint and region, and create an access key.
-4. **Add environment variables** in Vercel (Settings → Environment Variables). Use `.env.example` as the list:
-   - `PAYLOAD_SECRET`: a long random string
-   - `NEXT_PUBLIC_SERVER_URL`: e.g. `https://femalehairtransplantmalaysia.com`
-   - `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`
-   - If the build fails with a certificate error, add `DATABASE_CA_CERT` (Supabase → Database → SSL certificate).
-5. **Deploy.** The first deploy creates the database tables automatically (Payload migrations).
-6. **Create your admin login.** Open `https://<your-site>/admin`. The first visit asks you to create the first user.
-7. **Fill in the starter content** (optional, recommended). Run once from a computer with the Vercel env vars pulled:
+1. **Database.** In the Supabase project, the CMS uses the `fht_cms` schema and a login role that can only use that schema. Its connection string (Supavisor pooler, port 6543) goes in `DATABASE_URL`.
+2. **Import the repo** into Vercel (team klinikdrinder). The framework is detected as Next.js.
+3. **Connect a Blob store** to the project (Storage → Blob). This adds `BLOB_READ_WRITE_TOKEN`.
+4. **Environment variables** (see `.env.example`): `DATABASE_URL`, `DATABASE_SCHEMA=fht_cms`, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SERVER_URL`. If the build reports a certificate error, add `DATABASE_CA_CERT`.
+5. **Deploy.** The first deploy creates the CMS tables automatically (Payload migrations).
+6. **Create your admin login** at `https://<your-site>/admin`. The first visit asks you to create the first user.
+7. **Starter content** (optional, recommended), once:
    ```bash
    vercel env pull .env
    npm install
    npm run seed
    ```
-   This copies in all the approved design text. It never overwrites anything already edited.
-8. **Add the domain.** Vercel → Settings → Domains → `femalehairtransplantmalaysia.com`.
+   It never overwrites anything already edited.
+8. **Add the domain** in Vercel → Settings → Domains.
 
 ## Local development
 
