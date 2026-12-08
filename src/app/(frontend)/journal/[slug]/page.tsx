@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { RichText, type JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
 import type { Team } from '@/payload-types'
-import { asDoc, asMedia, categoryLabel, getPost, getPosts, getSettings, getTreatments, whatsappHref } from '@/lib/cms'
+import { asDoc, asMedia, categoryLabel, getMediaByFilename, getPost, getPosts, getSettings, getTreatments, whatsappHref } from '@/lib/cms'
 import { buildMetadata, faqJsonLd } from '@/lib/seo'
 import { Faq, Img, JsonLd, SectionHead, WaIcon } from '@/components/ui'
 
@@ -43,7 +43,7 @@ const fmt = (d?: string | null) => (d ? new Date(d).toLocaleDateString('en-MY', 
 
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params
-  const [p, s, all, treatments] = await Promise.all([getPost(slug), getSettings(), getPosts(4), getTreatments()])
+  const [p, s, all, treatments, waPhoto] = await Promise.all([getPost(slug), getSettings(), getPosts(4), getTreatments(), getMediaByFilename('fht-phone.jpg')])
   if (!p) notFound()
   const author = asDoc<Team>(p.author)
   const avatar = asMedia(author?.photo)
@@ -137,7 +137,7 @@ export default async function ArticlePage({ params }: Props) {
               </nav>
             )}
             <div className="panel" style={{ background: 'var(--alt)' }}>
-              <Img media={null} hint="Free hair assessment on WhatsApp" className="flat" />
+              <Img media={waPhoto} hint="Free hair assessment on WhatsApp" className="flat" sizes="360px" />
               <div className="panel-body">
                 <h3>Free hair assessment</h3>
                 <p className="muted">Send photos of your parting, hairline and crown. A female team member replies.</p>

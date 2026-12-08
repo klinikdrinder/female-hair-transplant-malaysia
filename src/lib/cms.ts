@@ -66,3 +66,8 @@ export const categoryLabel: Record<string, string> = {
   treatments: 'Treatments',
   news: 'Clinic news',
 }
+
+export const getMediaByFilename = cache(async (filename: string) => {
+  const res = await (await getPayloadClient()).find({ collection: 'media', where: { filename: { equals: filename } }, limit: 1, depth: 0 })
+  return res.docs[0] ?? null
+})
