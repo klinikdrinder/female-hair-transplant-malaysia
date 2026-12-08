@@ -75,6 +75,8 @@ export default buildConfig({
     }),
     vercelBlobStorage({
       enabled: useBlob,
+      // Keep the storage columns in the database schema even when Blob is off (local), so migrations match production.
+      alwaysInsertFields: true,
       collections: { media: { prefix: 'fht-media' } },
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
     }),
