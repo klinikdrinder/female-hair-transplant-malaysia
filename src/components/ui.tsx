@@ -19,11 +19,13 @@ export function Img({
   dark?: boolean
 }) {
   const m = asMedia(media)
-  if (m?.url) {
+  // Payload returns photos served by this site as absolute URLs; next/image needs them relative to treat them as local.
+  const src = m?.url?.replace(/^https?:\/\/[^/]+(?=\/api\/media\/)/, '')
+  if (m && src) {
     return (
       <div className={`img ${className}`}>
         <Image
-          src={m.url}
+          src={src}
           alt={m.alt || ''}
           fill
           sizes={sizes}
