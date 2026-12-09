@@ -247,5 +247,22 @@ if (post && !post.cover && ids.parting) {
   log('article cover placed')
 }
 
+// ---------- Header logo (transparent PNG) ----------
+const settings = await payload.findGlobal({ slug: 'settings', depth: 0 })
+if (!settings.logo) {
+  const name = 'fht-logo.png'
+  let logo = (await payload.find({ collection: 'media', where: { filename: { equals: name } }, limit: 1, depth: 0 })).docs[0]
+  if (!logo) {
+    const data = fs.readFileSync(path.resolve(process.cwd(), 'seed-media', name))
+    logo = await payload.create({
+      collection: 'media',
+      data: { alt: 'Female Hair Transplant Malaysia logo' },
+      file: { data, mimetype: 'image/png', name, size: data.length },
+    })
+  }
+  await payload.updateGlobal({ slug: 'settings', data: { logo: logo.id } })
+  log('header logo placed')
+}
+
 log('done')
 process.exit(0)

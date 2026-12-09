@@ -1,11 +1,13 @@
+import Image from 'next/image'
 import Link from 'next/link'
-import { getSettings, getTreatments, whatsappHref } from '@/lib/cms'
+import { asMedia, getSettings, getTreatments, whatsappHref } from '@/lib/cms'
 import { WaIcon } from './ui'
 import { MobileMenu } from './MobileMenu'
 
 export async function Header() {
   const [s, treatments] = await Promise.all([getSettings(), getTreatments()])
   const main = treatments.docs[0]
+  const logo = asMedia(s.logo)
   const nav = [
     { href: '/', label: 'Home' },
     { href: '/about', label: 'About us' },
@@ -16,10 +18,23 @@ export async function Header() {
   return (
     <header className="site-header">
       <div className="wrap header-row">
-        <Link href="/" className="brand">
-          <span className="brand-name">{s.brandName}</span>
-          <span className="brand-tag">{s.tagline}</span>
-        </Link>
+        {logo?.url ? (
+          <Link href="/" className="brand brand-logo" aria-label={`${s.brandName} — home`}>
+            <Image
+              src={logo.url.replace(/^https?:\/\/[^/]+(?=\/api\/media\/)/, '')}
+              alt={logo.alt || s.brandName}
+              width={logo.width ?? 834}
+              height={logo.height ?? 293}
+              priority
+              sizes="200px"
+            />
+          </Link>
+        ) : (
+          <Link href="/" className="brand">
+            <span className="brand-name">{s.brandName}</span>
+            <span className="brand-tag">{s.tagline}</span>
+          </Link>
+        )}
         <nav aria-label="Main" className="main-nav">
           {nav.map((n) => (
             <Link key={n.href} href={n.href}>

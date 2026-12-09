@@ -867,6 +867,10 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface Setting {
   id: number;
+  /**
+   * Shown in the website header. Use a PNG with a transparent background, about 1000 px wide.
+   */
+  logo?: (number | null) | Media;
   brandName: string;
   tagline?: string | null;
   siteUrl?: string | null;
@@ -1427,6 +1431,7 @@ export interface Journal {
  * via the `definition` "settings_select".
  */
 export interface SettingsSelect<T extends boolean = true> {
+  logo?: T;
   brandName?: T;
   tagline?: T;
   siteUrl?: T;

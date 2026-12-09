@@ -16,6 +16,12 @@ export const Settings: GlobalConfig = {
         {
           label: 'Brand',
           fields: [
+            {
+              name: 'logo',
+              type: 'upload',
+              relationTo: 'media',
+              admin: { description: 'Shown in the website header. Use a PNG with a transparent background, about 1000 px wide.' },
+            },
             { name: 'brandName', type: 'text', required: true, defaultValue: '[Brand name]' },
             { name: 'tagline', type: 'text', defaultValue: 'Female Hair Transplant Malaysia' },
             { name: 'siteUrl', type: 'text', defaultValue: 'https://femalehairtransplantmalaysia.com' },
