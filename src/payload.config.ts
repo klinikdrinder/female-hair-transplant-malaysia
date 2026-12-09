@@ -29,7 +29,7 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     avatar: 'default',
-    meta: { titleSuffix: ' — Website CMS', icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/icon.svg' }] },
+    meta: { titleSuffix: ' — Website CMS', icons: [{ rel: 'icon', type: 'image/png', url: '/icon.png' }] },
     components: {
       graphics: {
         Icon: '/components/admin/Graphics#AdminIcon',
