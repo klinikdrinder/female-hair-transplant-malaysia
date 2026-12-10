@@ -154,7 +154,10 @@ a.card:hover { transform: translateY(-4px); border-color: rgba(156, 61, 84, .35)
 .info-row span:last-child { color: var(--sand); }
 
 /* header & footer */
-.site-header { border-bottom: 1px solid var(--line); background: var(--bg); }
+.site-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--line); background: rgba(251, 247, 243, .92); backdrop-filter: blur(12px); transition: box-shadow .3s; }
+.site-header.is-scrolled { box-shadow: 0 8px 30px rgba(43, 26, 34, .08); }
+.brand-logo img { transition: height .3s; }
+.site-header.is-scrolled .brand-logo img { height: 58px; }
 .header-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
 .brand { display: flex; flex-direction: column; line-height: 1.15; text-decoration: none; color: var(--ink); }
 .brand-name { font-family: var(--serif); font-size: 22px; }
@@ -248,7 +251,46 @@ a.card:hover { transform: translateY(-4px); border-color: rgba(156, 61, 84, .35)
   body { padding-bottom: 76px; }
 }
 
+/* ---------- Motion ---------- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes archIn { from { clip-path: inset(100% 0 0 0 round 999px 999px 24px 24px); transform: scale(1.04); } to { clip-path: inset(0 0 0 0 round 999px 999px 24px 24px); transform: none; } }
+@keyframes slowZoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes waPulse { 0% { box-shadow: 0 0 0 0 rgba(156, 61, 84, .45); } 70% { box-shadow: 0 0 0 14px rgba(156, 61, 84, 0); } 100% { box-shadow: 0 0 0 0 rgba(156, 61, 84, 0); } }
+
+/* top of every page: words rise in one after another, the photo opens upward */
+main > section:first-of-type .section-head > * { animation: fadeUp .9s cubic-bezier(.2, .7, .2, 1) both; }
+main > section:first-of-type .section-head > :nth-child(2) { animation-delay: .12s; }
+main > section:first-of-type .section-head > :nth-child(3) { animation-delay: .24s; }
+main > section:first-of-type .section-head > :nth-child(4) { animation-delay: .36s; }
+main > section:first-of-type .btn-row { animation: fadeUp .9s .45s cubic-bezier(.2, .7, .2, 1) both; }
+main > section:first-of-type .dot-list { animation: fadeUp .9s .58s cubic-bezier(.2, .7, .2, 1) both; }
+main > section:first-of-type .img.arch { animation: archIn 1.3s .15s cubic-bezier(.65, 0, .25, 1) both; }
+main > section:first-of-type .img img { animation: slowZoom 2.4s .15s cubic-bezier(.2, .7, .2, 1) both; }
+
+/* the rest fades up on scroll, cards in a row one after another */
+html.motion [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 90ms); }
+html.motion [data-reveal].in { opacity: 1; transform: none; }
+html.motion .img[data-reveal] img, html.motion [data-reveal] .img img { transform: scale(1.08); transition: transform 1.6s cubic-bezier(.2, .7, .2, 1); }
+html.motion .img[data-reveal].in img, html.motion [data-reveal].in .img img { transform: none; }
+html.motion .card[data-reveal].in { transition: opacity .8s, transform .35s cubic-bezier(.2, .7, .2, 1), border-color .2s, box-shadow .35s; transition-delay: calc(var(--i, 0) * 90ms), 0s, 0s, 0s; }
+
+/* hover: cards lift and their photo zooms softly */
+.card { transition: transform .35s cubic-bezier(.2, .7, .2, 1), border-color .2s, box-shadow .35s; }
+.card .img img { transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) {
+  .card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(43, 26, 34, .10); }
+  html.motion .card[data-reveal].in:hover { transform: translateY(-6px); }
+  .card:hover .img img, html.motion [data-reveal].in.card:hover .img img { transform: scale(1.05); }
+  .ledger-row .thumb .img img { transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+  .ledger-row:hover .thumb .img img { transform: scale(1.06); }
+}
+
+/* WhatsApp buttons breathe gently to draw the eye */
+.mobile-bar .btn-primary, main > section:first-of-type .btn-row .btn-primary { animation: waPulse 2.8s 2.5s infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn, .card, .faq-icon { transition: none; }
+  *, *::before, *::after { animation: none !important; }
+  html.motion [data-reveal] { opacity: 1; transform: none; }
 }
